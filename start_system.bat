@@ -16,5 +16,7 @@ if exist ".venv\Scripts\python.exe" (
     start "Timetable Frontend" cmd /k "cd /d ""%~dp0"" && python -m http.server 3000 -d frontend"
 )
 
-timeout /t 2 /nobreak >nul
-start "" "http://127.0.0.1:3000"
+echo Waiting for servers to become ready...
+powershell -NoProfile -Command "for ($i=0; $i -lt 30; $i++) { try { $r = Invoke-WebRequest -Uri 'http://127.0.0.1:3000' -UseBasicParsing -TimeoutSec 1; if ($r.StatusCode -eq 200) { break } } catch {}; Start-Sleep -Milliseconds 500 }"
+echo Opening http://127.0.0.1:3000 in default browser...
+powershell -NoProfile -Command "Start-Process 'http://127.0.0.1:3000'"
