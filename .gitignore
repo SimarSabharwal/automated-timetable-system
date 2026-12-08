@@ -21,3 +21,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Rust
+backend/target/
+**/*.rs.bk
